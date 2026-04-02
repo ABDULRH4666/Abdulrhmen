@@ -88,7 +88,44 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* Layout */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95% !important;
+        padding: 1.5rem !important; /* تقليل الحواف في الموبايل */
+        margin: 10px;
+    }
+}
+     /* تنسيقات الموبايل */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 10px; /* تقليل المسافات الجانبية */
+    }
+    
+    .hero-content h1 {
+        font-size: 1.8rem !important; /* تصغير العنوان ليناسب الشاشة */
+    }
+
+    /* جعل الأزرار تحت بعضها في الموبايل */
+    div[style*="display: flex"] {
+        flex-direction: column !important;
+        align-items: center;
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%; /* الزر يأخذ عرض الشاشة */
+        max-width: 280px;
+        text-align: center;
+    }
+
+    /* تعديل نافذة السيرة الذاتية للموبايل */
+    .modal-content {
+        width: 95% !important;
+        padding: 1.5rem !important;
+        margin: 10px auto;
+    }
+}
+   /* Layout */
         .app-container { display: flex; min-height: 100vh; }
 
         /* Sidebar (Left side as requested, despite RTL content) */
@@ -219,7 +256,7 @@
     </div>
 
     <button class="menu-btn" id="menuBtn">
-        <i class="fas fa-bars"></i>
+ <i class="fas fa-bars"></i>
     </button>
 
     <div class="app-container">
@@ -247,13 +284,134 @@
                     <h1>مرحباً، أنا <span>عبد الرحمن</span></h1>
                     <h2>مطور واجهات أمامية، تطبيقات، وألعاب 3D</h2>
                     <p>أقوم بتحويل الأفكار المعقدة إلى واجهات مستخدم بسيطة وجميلة وتطبيقات تفاعلية عالية الأداء.</p>
-                    <div style="display: flex; gap: 1rem; justify-content: center;">
-                        <a href="#portfolio" class="btn">شاهد أعمالي</a>
-                        <a href="#" class="btn" style="background: transparent; border: 2px solid var(--accent-color);">تحميل السيرة الذاتية</a>
-                    </div>
+                   <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    
+    
+    <button class="btn open-cv-btn" style="background: transparent; border: 2px solid var(--accent-color); font-family: inherit;">عرض السيرة الذاتية</button>
+<div class="counter-section" style="text-align: center; margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+    <p style="font-size: 1rem; color: var(--text-color); margin-bottom: 5px;">إجمالي طلبات المشاريع</p>
+    <div id="project-counter" style="font-size: 2.5rem; font-weight: bold; color: #00d2ff; text-shadow: 0 0 10px #00d2ff;">0</div>
+</div>
+<div class="social-links-container" style="display: flex; gap: 1.5rem; justify-content: center; padding: 2rem; flex-wrap: wrap;">
+    <a href="https://wa.me/qr/LWCA6O4RAIOMC1" target="_blank" class="social-btn" title="WhatsApp" style="color: #25D366; font-size: 2rem; transition: 0.3s;">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="https://www.facebook.com/profile.php?id=100074967738433" target="_blank" class="social-btn" title="Facebook" style="color: #1877F2; font-size: 2rem; transition: 0.3s;">
+        <i class="fab fa-facebook"></i>
+    </a>
+    
+    <a href="https://youtube.com/@abdulrhmen25?si=ETf_0Dp4vbMRShY0" target="_blank" class="social-btn" title="YouTube" style="color: #FF0000; font-size: 2rem; transition: 0.3s;">
+        <i class="fab fa-youtube"></i>
+    </a>
+    
+    <a href="https://www.linkedin.com/in/عبدالرحمن-محمد-958a79371" target="_blank" class="social-btn" title="LinkedIn" style="color: #0077B5; font-size: 2rem; transition: 0.3s;">
+        <i class="fab fa-linkedin"></i>
+    </a>
+    
+    <a href="mailto:adblrhmenmohamed@gmail.com" class="social-btn" title="Email" style="color: #EA4335; font-size: 2rem; transition: 0.3s;">
+        <i class="fas fa-envelope"></i>
+    </a>
+</div>
+</div> 
+                        
+                        
+                   
                 </div>
             </section>
+<div class="modal" id="cvModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; padding: 1rem;">
+    <div class="modal-content glass-card" style="max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 3rem 2rem;">
+        <span class="close-cv" style="position: absolute; top: 1rem; right: 1.5rem; font-size: 2rem; cursor: pointer; color: var(--accent-color);">&times;</span>
+        
+        <div style="text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 0.5rem;">عبد الرحمن منصور</h2>
+            <h3 style="color: var(--text-primary); font-weight: 400;">هندسة البرمجيات</h3>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem; color: var(--text-secondary); font-size: 0.9rem; flex-wrap: wrap;">
+                <span><i class="fas fa-phone"></i> 01020321746</span>
+                <span><i class="fas fa-map-marker-alt"></i> البحيرة</span>
+                <span><i class="fas fa-envelope"></i> adblrhmenmohamed@gmail.com</span>
+            </div>
+        </div>
 
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--accent-color); margin-bottom: 0.5rem; border-right: 3px solid var(--accent-color); padding-right: 10px;">الملخص المهني</h4>
+            <p style="color: var(--text-secondary); line-height: 1.8;">لدي 7 سنوات خبرة وقمت ببرمجة موقع ويب تعليمي وابحث عن وظيفة برمجة في مجال التعليم أو الاعمال.</p>
+        </div>
+
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--accent-color); margin-bottom: 1rem; border-right: 3px solid var(--accent-color); padding-right: 10px;">الخبرة المهنية</h4>
+            <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                    <strong style="font-size: 1.1rem;">Full Stack Developer Freelancer</strong>
+                    <span style="color: var(--accent-color); font-size: 0.9rem;">2019 - الحالي</span>
+                </div>
+                <ul style="color: var(--text-secondary); padding-right: 1.2rem; list-style-type: disc;">
+                    <li style="margin-bottom: 0.5rem;">بناء لوحة تحكم متكاملة للموقع باستخدام React و Node.js</li>
+                    <li>ربط الموقع بوابات دفع إلكترونية وضمان أمان البيانات.</li>
+          <script>
+    // 1. وظيفة تحريك العداد من 0 إلى الرقم المستهدف
+    function animateCounter(target) {
+        let current = 0;
+        const speed = 2000; // مدة الحركة ثانيتان
+        const counterElement = document.getElementById('project-counter');
+        if(!counterElement) return;
+
+        let startTime = null;
+        const step = (timestamp) => {
+            if (!startTime) startTime = timestamp;
+            const progress = Math.min((timestamp - startTime) / speed, 1);
+            counterElement.innerText = Math.floor(progress * target);
+            if (progress < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // 2. تشغيل العداد وتحديثه عند ضغط الزر
+    document.addEventListener('DOMContentLoaded', () => {
+        let count = parseInt(localStorage.getItem('project_requests')) || 50;
+        animateCounter(count);
+
+        const submitBtn = document.getElementById('submit-request-btn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', function() {
+                let currentCount = parseInt(localStorage.getItem('project_requests')) || 50;
+                currentCount++;
+                localStorage.setItem('project_requests', currentCount);
+                document.getElementById('project-counter').innerText = currentCount;
+            });
+        }
+    });
+</script>
+        <div style="margin-bottom: 2rem;">
+            <h4 style="color: var(--accent-color); margin-bottom: 1rem; border-right: 3px solid var(--accent-color); padding-right: 10px;">التعليم</h4>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div>
+                    <strong>بكالوريوس هندسة البرمجيات</strong>
+                    <p style="color: var(--text-secondary);">جامعة جنوب الوادي</p>
+                </div>
+                <span style="color: var(--accent-color);">2019</span>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div>
+                <h4 style="color: var(--accent-color); margin-bottom: 1rem; border-right: 3px solid var(--accent-color); padding-right: 10px;">المهارات</h4>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                    <span style="background: var(--bg-color); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);">React</span>
+                    <span style="background: var(--bg-color); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);">TypeScript</span>
+                    <span style="background: var(--bg-color); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.9rem; border: 1px solid var(--border-color);">Python</span>
+                </div>
+            </div>
+            <div>
+                <h4 style="color: var(--accent-color); margin-bottom: 1rem; border-right: 3px solid var(--accent-color); padding-right: 10px;">اللغات</h4>
+                <ul style="color: var(--text-secondary);">
+                    <li>العربية (مهني متقدم)</li>
+                    <li>English (مهني متقدم)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
             <section class="glass-card" style="margin: 2rem; padding: 3rem;">
                 <div class="stats">
                     <div class="stat-item reveal">
@@ -496,7 +654,31 @@
                 cursorOutline.style.background = 'transparent';
             });
         });
+// تشغيل نافذة السيرة الذاتية
+const cvModal = document.getElementById('cvModal');
+const openCvBtn = document.querySelector('.open-cv-btn');
+const closeCvBtn = document.querySelector('.close-cv');
 
+if (openCvBtn) {
+    openCvBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cvModal.style.display = 'flex';
+        // إضافة أنيميشن بسيط
+        cvModal.style.opacity = "1";
+    });
+}
+
+if (closeCvBtn) {
+    closeCvBtn.addEventListener('click', () => {
+        cvModal.style.display = 'none';
+    });
+}
+
+window.addEventListener('click', (e) => {
+    if (e.target === cvModal) {
+        cvModal.style.display = 'none';
+    }
+});
         // 3. Mobile Menu Toggle
         const menuBtn = document.getElementById('menuBtn');
         const sidebar = document.getElementById('sidebar');
@@ -716,4 +898,8 @@
 
     </script>
 </body>
-</html>
+</html><div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    
+    
+    <button class="btn open-cv-btn" style="background: transparent; border: 2px solid var(--accent-color); font-family
+</div>
