@@ -348,40 +348,33 @@
                 <ul style="color: var(--text-secondary); padding-right: 1.2rem; list-style-type: disc;">
                     <li style="margin-bottom: 0.5rem;">بناء لوحة تحكم متكاملة للموقع باستخدام React و Node.js</li>
                     <li>ربط الموقع بوابات دفع إلكترونية وضمان أمان البيانات.</li>
-          <script>
-    // 1. وظيفة تحريك العداد من 0 إلى الرقم المستهدف
-    function animateCounter(target) {
-        let current = 0;
-        const speed = 2000; // مدة الحركة ثانيتان
-        const counterElement = document.getElementById('project-counter');
-        if(!counterElement) return;
-
-        let startTime = null;
-        const step = (timestamp) => {
-            if (!startTime) startTime = timestamp;
-            const progress = Math.min((timestamp - startTime) / speed, 1);
-            counterElement.innerText = Math.floor(progress * target);
-            if (progress < 1) window.requestAnimationFrame(step);
-        };
-        window.requestAnimationFrame(step);
+             <script>
+    // وظيفة لتحديث العداد
+    function updateCounter() {
+        let count = localStorage.getItem('project_requests') || 50; // يبدأ من 50 كعدد افتراضي
+        document.getElementById('project-counter').innerText = count;
     }
 
-    // 2. تشغيل العداد وتحديثه عند ضغط الزر
-    document.addEventListener('DOMContentLoaded', () => {
+    // وظيفة لزيادة العداد عند الطلب
+    function increaseCount() {
         let count = parseInt(localStorage.getItem('project_requests')) || 50;
-        animateCounter(count);
+        count++;
+        localStorage.setItem('project_requests', count);
+        updateCounter();
+    }
 
-        const submitBtn = document.getElementById('submit-request-btn');
-        if (submitBtn) {
-            submitBtn.addEventListener('click', function() {
-                let currentCount = parseInt(localStorage.getItem('project_requests')) || 50;
-                currentCount++;
-                localStorage.setItem('project_requests', currentCount);
-                document.getElementById('project-counter').innerText = currentCount;
-            });
-        }
+    // تشغيل العداد عند فتح الصفحة
+    window.onload = updateCounter;
+
+    // ربط الزيادة بأزرار التواصل
+    document.querySelectorAll('.social-links-container a').forEach(link => {
+        link.addEventListener('click', increaseCount);
     });
 </script>
+   </ul>
+            </div>
+        </div>
+
         <div style="margin-bottom: 2rem;">
             <h4 style="color: var(--accent-color); margin-bottom: 1rem; border-right: 3px solid var(--accent-color); padding-right: 10px;">التعليم</h4>
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
